@@ -1,0 +1,16 @@
+Catalogo de productos de Almacen La Esquina (datos simulados)
+
+Abarrotes y secos (Pasillo 1):
+- Aceite vegetal: se vende en unidades (botellas de 1 litro). Stock minimo de seguridad: 10 unidades. Ubicacion: estante 1A.
+- Arroz grado 1: se registra en kilos (paquetes de 1 kg). Stock minimo de seguridad: 8 kilos. Ubicacion: estante 1B.
+- Harina de trigo: se registra en kilos (paquetes de 1 kg). Stock minimo de seguridad: 6 kilos. Ubicacion: estante 1B.
+- Fideos tallarin y espirales: se registran en paquetes (400 g). Stock minimo de seguridad: 8 paquetes. Ubicacion: estante 1C.
+- Azucar granulada: se registra en kilos. Stock minimo de seguridad: 6 kilos. Ubicacion: estante 1C.
+- Sal de mesa: se registra en bolsas (1 kg). Stock minimo de seguridad: 5 bolsas. Ubicacion: estante 1D.
+- Cafe instantaneo: se registra en frascos (170 g). Stock minimo de seguridad: 5 frascos. Ubicacion: pasillo 2, estante 2A.
+- Te en bolsitas: se registra en cajas (20 unidades). Stock minimo de seguridad: 6 cajas. Ubicacion: pasillo 2, estante 2A.
+
+Lacteos, panaderia y frescos (Mostrador y refrigerador):
+- Leche entera: se registra en cajas de 1 litro. Stock minimo de seguridad: 10 cajas. Ubicacion: refrigerador principal.
+- Pan de molde: se registra en unidades. Alta rotacion diaria (consumo promedio cercano a 5 unidades por dia). Stock minimo de seguridad: 10 unidades. Ubicacion: mostrador izquierdo.
+- Huevos de campo: se registran en bandejas de 12 unidades. Stock minimo de seguridad: 8 bandejas. Ubicacion: estante fresco junto a caja.

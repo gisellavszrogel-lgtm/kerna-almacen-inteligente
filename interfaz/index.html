@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Kerna — Almacén La Esquina</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary": "#006d44",
+            "primary": "#004521",
+            "surface-bright": "#ecfeeb",
+            "on-primary-container": "#92d5a0",
+            "surface-container-highest": "#d5e7d5",
+            "primary-fixed": "#adf2bb",
+            "outline": "#707970",
+            "primary-container": "#1b5e34",
+            "on-surface": "#101f13",
+            "on-secondary-container": "#007147",
+            "on-secondary-fixed": "#002111",
+            "outline-variant": "#c0c9be",
+            "tertiary-fixed-dim": "#ffb77d",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#005232",
+            "tertiary-container": "#7f4300",
+            "surface-container": "#e0f3e0",
+            "secondary-fixed-dim": "#73daa3",
+            "surface-tint": "#296b3f",
+            "error": "#ba1a1a",
+            "surface-container-low": "#e6f9e6",
+            "background": "#ecfeeb",
+            "inverse-surface": "#253427",
+            "inverse-on-surface": "#e3f6e3",
+            "error-container": "#ffdad6",
+            "surface-variant": "#d5e7d5",
+            "on-tertiary": "#ffffff",
+            "on-error": "#ffffff",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#92d6a1",
+            "on-tertiary-container": "#ffb77d",
+            "on-secondary": "#ffffff",
+            "surface-dim": "#cddfcc",
+            "surface": "#ecfeeb",
+            "inverse-primary": "#92d6a1",
+            "on-tertiary-fixed": "#2f1500",
+            "surface-container-high": "#dbedda",
+            "on-background": "#101f13",
+            "on-primary-fixed": "#00210c",
+            "tertiary": "#5d3000",
+            "on-primary-fixed-variant": "#095229",
+            "tertiary-fixed": "#ffdcc3",
+            "secondary-fixed": "#8ff7bd",
+            "on-surface-variant": "#404941",
+            "on-tertiary-fixed-variant": "#6e3900",
+            "on-primary": "#ffffff",
+            "secondary-container": "#8df4ba"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1.25rem",
+            "gutter": "1.5rem",
+            "space-xl": "3rem",
+            "space-sm": "0.75rem",
+            "margin-mobile": "1.25rem",
+            "space-xs": "0.5rem",
+            "space-lg": "2rem",
+            "margin": "2rem",
+            "gutter-mobile": "1rem"
+          },
+          "fontFamily": {
+            "headline-xl-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-xl": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-xl": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-xl-mobile": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "label-md": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-xl": ["38px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-xl": ["20px", { "lineHeight": "30px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "0em", "fontWeight": "700" }],
+            "label-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "30px", "fontWeight": "600" }],
+            "headline-sm": ["19px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "label-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    html.texto-grande {
+      font-size: 19px;
+    }
+    html.texto-grande .text-body-md { font-size: 19px; line-height: 28px; }
+    html.texto-grande .text-body-lg { font-size: 21px; line-height: 31px; }
+    html.texto-grande .text-label-md { font-size: 18px; line-height: 24px; }
+    html.texto-grande .text-label-sm { font-size: 15px; line-height: 21px; }
+    html.texto-grande .text-headline-sm { font-size: 22px; line-height: 30px; }
+    html.texto-grande .text-headline-md { font-size: 26px; line-height: 34px; }
+    html.texto-grande .text-headline-lg { font-size: 34px; line-height: 44px; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .card-lift {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px -4px rgba(27, 42, 30, 0.08), 0 2px 6px -1px rgba(27, 42, 30, 0.04);
+    }
+    .eva-halo {
+      box-shadow: 0 0 0 6px rgba(115, 218, 163, 0.35), 0 10px 25px -5px rgba(27, 94, 52, 0.25);
+    }
+    .eva-halo-active {
+      animation: pulse-halo 1.6s infinite ease-in-out;
+    }
+    @keyframes pulse-halo {
+      0%, 100% {
+        box-shadow: 0 0 0 6px rgba(115, 218, 163, 0.4), 0 10px 25px -5px rgba(27, 94, 52, 0.3);
+      }
+      50% {
+        box-shadow: 0 0 0 12px rgba(115, 218, 163, 0.2), 0 12px 30px -5px rgba(27, 94, 52, 0.4);
+      }
+    }
+  </style>
+</head>
+<body class="text-on-surface min-h-screen flex flex-col bg-white">
+  <!-- TopNavBar -->
+  <header class="w-full border-b border-outline-variant/60 bg-[#1b5e34]">
+    <div class="flex justify-between items-center w-full px-6 sm:px-10 lg:px-12 py-4">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl border border-outline-variant flex items-center justify-center bg-surface-container-lowest/15 text-white">
+          <span class="material-symbols-outlined text-2xl">storefront</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-headline-md font-headline-md font-bold tracking-tight text-white">Kerna</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 flex-wrap justify-end">
+        <button id="toggleFontSizeBtn" type="button" aria-pressed="false" title="Cambiar tamaño de letra" class="px-4 py-2 rounded-full font-label-md text-label-md font-bold inline-flex items-center gap-1.5 transition-colors active:scale-95 cursor-pointer bg-white/15 hover:bg-white/25 text-white border border-white/40">
+          <span class="material-symbols-outlined text-lg">text_fields</span>
+          <span id="toggleFontSizeLabel">A+ Texto grande</span>
+        </button>
+        <button type="button" class="px-4 py-2 rounded-full font-label-md text-label-md font-bold inline-flex items-center gap-2 transition-colors active:scale-95 cursor-pointer bg-white hover:bg-surface-container-low text-[#1b5e34]">
+          <span>Almacén La Esquina</span>
+          <span class="material-symbols-outlined text-lg">expand_more</span>
+        </button>
+        <span class="font-label-md text-label-md text-white capitalize" id="headerDate">Hoy</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content: 2 columnas (Izquierda: Resumen + Inventario | Derecha: Eva unificada) -->
+  <main class="flex-1 w-full px-6 sm:px-10 lg:px-12 py-6 flex flex-col">
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch flex-1">
+      <!-- Columna Izquierda (7 cols): Tarjetas arriba + Inventario abajo -->
+      <div class="lg:col-span-7 flex flex-col gap-6">
+        <!-- Bloque superior izquierdo: Tu almacén con Eva -->
+        <div class="flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-headline-md text-headline-md text-on-surface font-bold">Tu almacén con Eva</h2>
+              <p class="font-label-sm text-label-sm text-on-surface-variant">Resumen visual de hoy</p>
+            </div>
+            <button id="openVentaModalBtn" class="min-h-[44px] px-4 py-2 rounded-full bg-surface-container-low hover:bg-surface-container border border-[#1b5e34]/40 text-[#1b5e34] font-label-md text-label-md flex items-center gap-1.5 transition-colors active:scale-95 cursor-pointer shrink-0" type="button">
+              <span class="material-symbols-outlined text-xl">point_of_sale</span>
+              <span>Registrar venta</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <!-- Tarjeta 1: Tiempo ahorrado con barra de progreso -->
+            <div class="bg-[#1b5e34] text-on-primary rounded-xl p-4 flex flex-col justify-between gap-2.5 card-lift">
+              <div class="flex items-center gap-2 text-on-primary-container">
+                <span class="material-symbols-outlined text-xl">schedule</span>
+                <span class="font-label-md text-label-md text-on-primary">Tiempo ahorrado</span>
+              </div>
+              <div>
+                <p id="metricTimeSaved" class="font-headline-lg text-2xl font-bold text-on-primary tabular-nums">45 min</p>
+                <div class="w-full h-2.5 rounded-full bg-white/20 overflow-hidden mt-2">
+                  <div id="barTimeSaved" class="h-full rounded-full bg-[#8df4ba] transition-all duration-300" style="width: 75%;"></div>
+                </div>
+              </div>
+              <p id="labelTimeSaved" class="font-label-sm text-label-sm text-on-primary-container">Meta semanal: 60 min (75 %)</p>
+            </div>
+
+            <!-- Tarjeta 2: Quiebres evitados con escudos encendidos -->
+            <div class="bg-[#1b5e34] text-on-primary rounded-xl p-4 flex flex-col justify-between gap-2.5 card-lift">
+              <div class="flex items-center gap-2 text-on-primary-container">
+                <span class="material-symbols-outlined text-xl">verified_user</span>
+                <span class="font-label-md text-label-md text-on-primary">Quiebres evitados</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <p id="metricStockoutsAvoided" class="font-headline-lg text-2xl font-bold text-on-primary tabular-nums">3</p>
+                <div class="flex items-center gap-1" aria-hidden="true">
+                  <span class="w-6 h-6 rounded-full bg-[#8df4ba] text-[#004521] flex items-center justify-center font-bold text-xs">✓</span>
+                  <span class="w-6 h-6 rounded-full bg-[#8df4ba] text-[#004521] flex items-center justify-center font-bold text-xs">✓</span>
+                  <span class="w-6 h-6 rounded-full bg-[#8df4ba] text-[#004521] flex items-center justify-center font-bold text-xs">✓</span>
+                </div>
+              </div>
+              <p class="font-label-sm text-label-sm text-on-primary-container">Alertados antes de agotarse</p>
+            </div>
+
+            <!-- Tarjeta 3: Salud del almacén con barra semáforo -->
+            <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-4 flex flex-col justify-between gap-2.5 card-lift">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 text-on-error-container">
+                  <span class="material-symbols-outlined text-xl">warning</span>
+                  <span class="font-label-md text-label-md text-on-surface">Salud del stock</span>
+                </div>
+                <span id="healthStatusDot" class="w-3 h-3 rounded-full bg-[#ba1a1a]" title="Hay productos por reponer"></span>
+              </div>
+              <div>
+                <p class="font-headline-lg text-2xl font-bold text-on-surface tabular-nums"><span id="metricCriticalCount">--</span> <span class="text-sm font-semibold text-on-error-container">por reponer</span></p>
+                <div class="w-full h-3 rounded-full bg-error-container overflow-hidden flex mt-2" aria-label="Proporción de stock al día vs por reponer">
+                  <div id="barStockOk" class="h-full bg-[#1b5e34] transition-all duration-300" style="width: 55%;"></div>
+                  <div id="barStockCritico" class="h-full bg-[#ba1a1a] transition-all duration-300" style="width: 45%;"></div>
+                </div>
+              </div>
+              <p id="labelSaludStock" class="font-label-sm text-label-sm text-on-surface-variant">Cargando estado...</p>
+            </div>
+
+            <!-- Tarjeta 4: Ventas registradas hoy con barritas de ritmo diario -->
+            <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-4 flex flex-col justify-between gap-2.5 card-lift">
+              <div class="flex items-center gap-2 text-primary">
+                <span class="material-symbols-outlined text-xl">shopping_bag</span>
+                <span class="font-label-md text-label-md text-on-surface">Ventas de hoy</span>
+              </div>
+              <div class="flex items-end justify-between gap-2">
+                <p id="metricSalesToday" class="font-headline-lg text-2xl font-bold text-on-surface tabular-nums">18 unid.</p>
+                <div class="flex items-end gap-1 h-9" aria-hidden="true">
+                  <span class="w-2 h-4 rounded-t bg-surface-container-highest"></span>
+                  <span class="w-2 h-6 rounded-t bg-surface-container-highest"></span>
+                  <span class="w-2 h-5 rounded-t bg-surface-container-highest"></span>
+                  <span class="w-2 h-7 rounded-t bg-surface-container-highest"></span>
+                  <span id="barVentasHoy" class="w-2.5 h-8 rounded-t bg-[#1b5e34] transition-all duration-300"></span>
+                </div>
+              </div>
+              <p class="font-label-sm text-label-sm text-on-surface-variant">Últimos 5 días (hoy en verde)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bloque inferior izquierdo: Inventario de Almacén La Esquina -->
+        <div class="flex flex-col gap-4 flex-1">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-headline-md text-headline-md text-on-surface font-bold">Inventario de Almacén La Esquina</h2>
+              <p class="font-label-sm text-label-sm text-on-surface-variant">Mostrando primero los productos por reponer</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button id="openInventarioModalBtn" class="min-h-[44px] px-4 py-2 rounded-full bg-white hover:bg-surface-container-low border border-[#1b5e34] text-[#1b5e34] font-label-md text-label-md flex items-center gap-1.5 transition-colors active:scale-95 cursor-pointer" type="button">
+                <span class="material-symbols-outlined text-xl">inventory_2</span>
+                <span>Ver todo el inventario</span>
+              </button>
+              <button id="openWhatsappModalBtn" class="min-h-[44px] px-4 py-2 rounded-full bg-[#1b5e34] hover:bg-primary text-white font-label-md text-label-md flex items-center gap-2 transition-colors active:scale-95 cursor-pointer" type="button">
+                <span class="material-symbols-outlined text-xl">shopping_basket</span>
+                <span>Pedir por WhatsApp</span>
+                <span id="orderCounterBadge" class="px-2 py-0.5 rounded-full bg-white text-[#1b5e34] font-label-sm text-label-sm font-bold">0</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="relative flex-1 flex items-stretch">
+            <button id="carouselPrevBtn" aria-label="Producto anterior" class="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-[#1b5e34] hover:bg-primary border-2 border-white shadow-lg text-white flex items-center justify-center transition-colors active:scale-95 cursor-pointer" type="button">
+              <span class="material-symbols-outlined text-2xl">chevron_left</span>
+            </button>
+            <div id="productsCarousel" class="gap-4 flex-1 items-stretch flex overflow-x-auto scroll-smooth pb-1 px-1">
+              <!-- Se completa dinamicamente desde GET /api/alertas -->
+            </div>
+            <button id="carouselNextBtn" aria-label="Siguiente producto" class="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-[#1b5e34] hover:bg-primary border-2 border-white shadow-lg text-white flex items-center justify-center transition-colors active:scale-95 cursor-pointer" type="button">
+              <span class="material-symbols-outlined text-2xl">chevron_right</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna Derecha (5 cols): Un solo cuadro unificado de Eva (Pregunta arriba + Respuesta desplegada abajo) -->
+      <div class="lg:col-span-5 bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden flex flex-col card-lift">
+        <!-- Cabecera verde -->
+        <div class="bg-primary-container text-on-primary px-6 py-5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-surface-container-lowest/15 flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-on-primary-container text-2xl">record_voice_over</span>
+            </div>
+            <h1 class="font-headline-sm text-headline-sm font-bold text-on-primary">Hola Gisella 👋🏻 ¿en qué trabajamos hoy?</h1>
+          </div>
+          <span id="evaStatusBadge" class="px-3 py-1 rounded-full bg-surface-container-lowest text-primary font-label-sm text-label-sm shrink-0">Lista</span>
+        </div>
+
+        <!-- Zona superior del cuadro: entrada de voz/texto + atajos -->
+        <div class="p-6 flex flex-col gap-4 border-b border-outline-variant/60 bg-white">
+          <div class="relative flex items-center border-2 rounded-full p-1.5 pl-5 transition-colors bg-white" style="border-color: #1b5e34;">
+            <input class="w-full bg-transparent border-0 focus:ring-0 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant pr-3" id="voiceQueryInput" placeholder="Ej. ¿Me queda arroz? o Llegaron 5 cajas de leche..." type="text">
+            <button id="sendQueryBtn" class="shrink-0 px-4 py-2.5 mr-2 rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors active:scale-95 cursor-pointer" type="button">Enviar</button>
+            <button aria-label="Activar micrófono" class="shrink-0 w-[58px] h-[58px] rounded-full bg-primary-container text-on-primary flex items-center justify-center eva-halo transition-transform active:scale-95 cursor-pointer" id="micButton" type="button">
+              <span class="material-symbols-outlined text-2xl">mic</span>
+            </button>
+          </div>
+          <span class="font-label-sm text-label-sm font-medium text-primary px-1" id="micStatusText">Presiona el botón verde para hablar con Eva o escribe y pulsa Enviar</span>
+
+          <!-- Sugerencias rápidas de conversación con Eva -->
+          <div class="flex flex-wrap gap-2">
+            <button class="min-h-[42px] px-4 py-2 rounded-full bg-surface-container-low hover:bg-surface-container border border-outline-variant text-on-surface font-label-sm text-label-sm flex items-center gap-1.5 transition-colors cursor-pointer" onclick="enviarRapido('Llegó el camión y me dejó 5 cajas de leche y 10 kilos de harina')" type="button">
+              <span class="material-symbols-outlined text-primary text-lg">mic</span>
+              <span>Dictar llegada</span>
+            </button>
+            <button class="min-h-[42px] px-4 py-2 rounded-full bg-surface-container-low hover:bg-surface-container border border-outline-variant text-on-surface font-label-sm text-label-sm flex items-center gap-1.5 transition-colors cursor-pointer" onclick="enviarRapido('¿Me queda arroz?')" type="button">
+              <span class="material-symbols-outlined text-primary text-lg">search</span>
+              <span>Consultar producto</span>
+            </button>
+            <button class="min-h-[42px] px-4 py-2 rounded-full bg-surface-container-low hover:bg-surface-container border border-outline-variant text-on-surface font-label-sm text-label-sm flex items-center gap-1.5 transition-colors cursor-pointer" onclick="enviarRapido('¿Qué días reparten los proveedores?')" type="button">
+              <span class="material-symbols-outlined text-primary text-lg">local_shipping</span>
+              <span>Consultar proveedores</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Zona inferior desplegada del mismo cuadro: respuesta de Eva + voz + confirmación -->
+        <div class="p-6 flex flex-col justify-between flex-1 gap-5 bg-surface-container-low/25">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center gap-2 text-[#1b5e34]">
+              <span class="material-symbols-outlined text-xl">auto_awesome</span>
+              <span class="font-label-md text-label-md font-bold">Respuesta de Eva</span>
+            </div>
+            <div class="flex flex-col gap-2.5 text-on-surface" id="instantAnswerTitle">
+              <p class="font-headline-sm text-headline-sm font-bold text-on-surface">Hola, soy Eva. Dime qué llegó o qué producto buscas.</p>
+            </div>
+            <p class="font-body-md text-body-md text-on-surface-variant" id="instantAnswerSubtitle">Cuando dictes mercadería, te pediré confirmación antes de sumar al inventario.</p>
+          </div>
+
+          <div class="flex flex-col gap-3 pt-2">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="speakAnswerBtn" class="min-h-[46px] px-5 py-2.5 rounded-full border border-outline-variant bg-white hover:bg-surface-container-low text-primary font-label-md text-label-md inline-flex items-center gap-2 transition-colors active:scale-95 cursor-pointer" type="button">
+                <span>🔊 Escuchar respuesta</span>
+              </button>
+              <button id="pauseAnswerBtn" class="min-h-[46px] px-5 py-2.5 rounded-full border border-[#1b5e34]/40 bg-surface-container-low hover:bg-surface-container text-[#1b5e34] font-label-md text-label-md inline-flex items-center gap-2 transition-colors active:scale-95 cursor-pointer hidden" type="button">
+                <span>⏸ Pausar</span>
+              </button>
+            </div>
+
+            <div id="confirmActionsRow" class="grid grid-cols-1 sm:grid-cols-2 gap-3 hidden">
+              <button id="confirmDraftBtn" class="min-h-[52px] px-5 py-3 rounded-full font-label-md text-label-md flex items-center justify-center gap-2 transition-colors active:scale-95 cursor-pointer bg-[#1b5e34] hover:bg-primary text-white" type="button">
+                <span>✓ Sí, sumar al stock</span>
+              </button>
+              <button id="cancelDraftBtn" class="min-h-[52px] px-5 py-3 rounded-full text-on-error-container font-label-md text-label-md flex items-center justify-center gap-2 transition-colors active:scale-95 cursor-pointer bg-white hover:bg-error-container/20 border border-[#1b5e34]" type="button">
+                <span>✕ Cancelar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Confirmar pedido por WhatsApp -->
+  <div aria-labelledby="whatsappModalTitle" aria-modal="true" class="fixed inset-0 z-50 items-center justify-center p-4 bg-black/50 backdrop-blur-[2px] hidden" id="whatsappModal" role="dialog">
+    <div class="bg-white rounded-2xl border border-outline-variant shadow-2xl w-full max-w-4xl overflow-hidden flex flex-col" id="whatsappModalContent">
+      <div class="px-7 py-5 border-b border-outline-variant/60 flex items-center justify-between gap-4 bg-white">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-full bg-surface-container-low border border-[#1b5e34]/20 flex items-center justify-center text-[#1b5e34] shrink-0">
+            <span class="material-symbols-outlined text-2xl">check_circle</span>
+          </div>
+          <div>
+            <h3 class="font-headline-md text-headline-md font-bold text-on-surface" id="whatsappModalTitle">Confirmar pedido por WhatsApp</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant">Revisa el detalle antes de enviarlo a tu proveedor</p>
+          </div>
+        </div>
+        <button aria-label="Cerrar modal" class="w-10 h-10 rounded-full hover:bg-surface-container-low border border-outline-variant/60 text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors cursor-pointer shrink-0" id="closeWhatsappModalIconBtn" type="button">
+          <span class="text-lg font-bold leading-none">✕</span>
+        </button>
+      </div>
+      <div class="p-7 grid grid-cols-1 md:grid-cols-2 gap-6 bg-white">
+        <div class="flex flex-col justify-between gap-4 bg-surface-container-low/50 rounded-xl border border-outline-variant p-5">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-headline-sm text-headline-sm font-bold text-on-surface">Resumen del pedido</h4>
+              <span id="modalCriticalBadge" class="px-3 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">0 productos críticos</span>
+            </div>
+            <div id="modalOrderItems" class="flex flex-col gap-3"></div>
+          </div>
+          <div class="flex items-start gap-2.5 pt-2 text-on-surface-variant">
+            <span class="material-symbols-outlined text-[#1b5e34] text-xl shrink-0">info</span>
+            <p class="font-label-md text-label-md text-on-surface-variant">Borrador generado desde las alertas críticas de tu inventario</p>
+          </div>
+        </div>
+        <div class="flex flex-col justify-between gap-4 bg-white rounded-xl border border-outline-variant p-5">
+          <div class="flex flex-col gap-3.5">
+            <h4 class="font-headline-sm text-headline-sm font-bold text-on-surface">Vista previa del mensaje para WhatsApp</h4>
+            <div class="bg-surface-container-low/60 rounded-lg border border-outline-variant px-4 py-2.5 flex items-center justify-between gap-2">
+              <span class="font-label-md text-label-md text-on-surface-variant">Destinatario:</span>
+              <span class="font-label-md text-label-md font-bold text-on-surface">Distribuidora Central (simulado)</span>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label class="font-label-sm text-label-sm text-on-surface-variant" for="whatsappMessagePreview">Mensaje listo para enviar:</label>
+              <textarea class="w-full rounded-xl border border-outline-variant bg-surface-container-low/30 p-3.5 font-body-md text-body-md text-on-surface focus:border-[#1b5e34] focus:ring-0 resize-none" id="whatsappMessagePreview" readonly rows="4"></textarea>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button class="px-4 py-2.5 rounded-full bg-surface-container-low hover:bg-surface-container border border-outline-variant text-[#1b5e34] font-label-md text-label-md flex items-center gap-2 transition-colors active:scale-95 cursor-pointer" id="copyWhatsappMsgBtn" type="button">
+              <span class="material-symbols-outlined text-lg">content_copy</span>
+              <span id="copyWhatsappMsgText">Copiar mensaje</span>
+            </button>
+            <button class="px-4 py-2.5 rounded-full bg-white hover:bg-surface-container-low border border-outline-variant text-on-surface font-label-md text-label-md flex items-center gap-2 transition-colors active:scale-95 cursor-pointer" id="editWhatsappMsgBtn" type="button">
+              <span class="material-symbols-outlined text-lg">edit</span>
+              <span id="editWhatsappMsgText">Editar mensaje</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="px-7 py-5 border-t border-outline-variant/60 bg-white flex flex-col sm:flex-row items-center justify-end gap-3">
+        <button class="w-full sm:w-auto min-h-[50px] px-6 py-3 rounded-full bg-white border border-[#1b5e34] text-on-error-container font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-error-container/20 transition-colors active:scale-95 cursor-pointer" id="cancelWhatsappModalBtn" type="button">
+          <span>✕ Cancelar</span>
+        </button>
+        <button class="w-full sm:w-auto min-h-[50px] px-7 py-3 rounded-full bg-[#1b5e34] hover:bg-primary text-white font-label-md text-label-md flex items-center justify-center gap-2 transition-colors active:scale-95 cursor-pointer" id="confirmWhatsappBtn" type="button">
+          <span>Confirmar y abrir WhatsApp →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Registrar venta rápida (POST /ventas/webhook) -->
+  <div aria-labelledby="ventaModalTitle" aria-modal="true" class="fixed inset-0 z-50 items-center justify-center p-4 bg-black/50 backdrop-blur-[2px] hidden" id="ventaModal" role="dialog">
+    <div class="bg-white rounded-2xl border border-outline-variant shadow-2xl w-full max-w-lg overflow-hidden flex flex-col">
+      <div class="px-7 py-5 border-b border-outline-variant/60 flex items-center justify-between gap-4 bg-white">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-surface-container-low border border-[#1b5e34]/20 flex items-center justify-center text-[#1b5e34] shrink-0">
+            <span class="material-symbols-outlined text-2xl">point_of_sale</span>
+          </div>
+          <div>
+            <h3 class="font-headline-md text-headline-md font-bold text-on-surface" id="ventaModalTitle">Registrar venta de caja</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant">Descuenta del stock en tiempo real</p>
+          </div>
+        </div>
+        <button aria-label="Cerrar modal de venta" class="w-10 h-10 rounded-full hover:bg-surface-container-low border border-outline-variant/60 text-on-surface-variant flex items-center justify-center cursor-pointer" id="closeVentaModalBtn" type="button">
+          <span class="text-lg font-bold leading-none">✕</span>
+        </button>
+      </div>
+      <div class="p-7 flex flex-col gap-5">
+        <div class="flex flex-col gap-2">
+          <label for="ventaProductoSelect" class="font-label-md text-label-md text-on-surface">Producto vendido</label>
+          <select id="ventaProductoSelect" class="w-full rounded-xl border-2 border-[#1b5e34]/40 bg-white px-4 py-3 font-body-lg text-body-lg text-on-surface focus:border-[#1b5e34] focus:ring-0"></select>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span class="font-label-md text-label-md text-on-surface">Cantidad vendida</span>
+          <div class="flex items-center gap-4">
+            <button id="ventaMenosBtn" type="button" class="w-12 h-12 rounded-xl bg-surface-container-low hover:bg-surface-container border border-outline-variant text-primary font-bold flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-2xl">remove</span>
+            </button>
+            <span id="ventaCantidadValor" class="font-headline-lg text-headline-lg font-bold text-on-surface tabular-nums min-w-[3rem] text-center">1</span>
+            <button id="ventaMasBtn" type="button" class="w-12 h-12 rounded-xl bg-surface-container-low hover:bg-surface-container border border-outline-variant text-primary font-bold flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-2xl">add</span>
+            </button>
+          </div>
+        </div>
+        <p id="ventaFeedback" class="font-body-md text-body-md text-on-error-container hidden"></p>
+      </div>
+      <div class="px-7 py-5 border-t border-outline-variant/60 bg-white flex flex-col sm:flex-row items-center justify-end gap-3">
+        <button id="cancelVentaModalBtn" type="button" class="w-full sm:w-auto min-h-[50px] px-6 py-3 rounded-full bg-white border border-[#1b5e34] text-on-error-container font-label-md text-label-md cursor-pointer">Cancelar</button>
+        <button id="confirmarVentaBtn" type="button" class="w-full sm:w-auto min-h-[50px] px-7 py-3 rounded-full bg-[#1b5e34] hover:bg-primary text-white font-label-md text-label-md cursor-pointer">✓ Descontar venta</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Ver todo el inventario (GET /inventario/productos) -->
+  <div aria-labelledby="inventarioModalTitle" aria-modal="true" class="fixed inset-0 z-50 items-center justify-center p-4 bg-black/50 backdrop-blur-[2px] hidden" id="inventarioModal" role="dialog">
+    <div class="bg-white rounded-2xl border border-outline-variant shadow-2xl w-full max-w-5xl max-h-[88vh] overflow-hidden flex flex-col">
+      <div class="px-7 py-5 border-b border-outline-variant/60 flex items-center justify-between gap-4 bg-white">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-surface-container-low border border-[#1b5e34]/20 flex items-center justify-center text-[#1b5e34] shrink-0">
+            <span class="material-symbols-outlined text-2xl">inventory_2</span>
+          </div>
+          <div>
+            <h3 class="font-headline-md text-headline-md font-bold text-on-surface" id="inventarioModalTitle">Todo mi inventario</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant" id="inventarioModalSubtitulo">Productos registrados en tu almacén</p>
+          </div>
+        </div>
+        <button aria-label="Cerrar inventario completo" class="w-10 h-10 rounded-full hover:bg-surface-container-low border border-outline-variant/60 text-on-surface-variant flex items-center justify-center cursor-pointer" id="closeInventarioModalBtn" type="button">
+          <span class="text-lg font-bold leading-none">✕</span>
+        </button>
+      </div>
+      <div class="px-7 py-4 border-b border-outline-variant/40 flex flex-wrap gap-2.5 bg-surface-container-low/40">
+        <button id="filtroTodosBtn" type="button" onclick="filtrarInventarioModal('todos')" class="px-4 py-2 rounded-full font-label-md text-label-md cursor-pointer bg-[#1b5e34] text-white">Todos</button>
+        <button id="filtroCriticosBtn" type="button" onclick="filtrarInventarioModal('criticos')" class="px-4 py-2 rounded-full font-label-md text-label-md cursor-pointer bg-white border border-outline-variant text-on-surface">Críticos</button>
+        <button id="filtroOkBtn" type="button" onclick="filtrarInventarioModal('ok')" class="px-4 py-2 rounded-full font-label-md text-label-md cursor-pointer bg-white border border-outline-variant text-on-surface">Con buen stock</button>
+      </div>
+      <div id="inventarioCompletoGrid" class="p-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <script>
+    const micButton = document.getElementById('micButton');
+    const micStatusText = document.getElementById('micStatusText');
+    const voiceQueryInput = document.getElementById('voiceQueryInput');
+    const sendQueryBtn = document.getElementById('sendQueryBtn');
+    const instantAnswerTitle = document.getElementById('instantAnswerTitle');
+    const instantAnswerSubtitle = document.getElementById('instantAnswerSubtitle');
+    const evaStatusBadge = document.getElementById('evaStatusBadge');
+    const confirmActionsRow = document.getElementById('confirmActionsRow');
+    const confirmDraftBtn = document.getElementById('confirmDraftBtn');
+    const cancelDraftBtn = document.getElementById('cancelDraftBtn');
+    const speakAnswerBtn = document.getElementById('speakAnswerBtn');
+    const pauseAnswerBtn = document.getElementById('pauseAnswerBtn');
+    const productsCarousel = document.getElementById('productsCarousel');
+    const metricTimeSaved = document.getElementById('metricTimeSaved');
+    const barTimeSaved = document.getElementById('barTimeSaved');
+    const labelTimeSaved = document.getElementById('labelTimeSaved');
+    const metricCriticalCount = document.getElementById('metricCriticalCount');
+    const metricSalesToday = document.getElementById('metricSalesToday');
+    const barStockOk = document.getElementById('barStockOk');
+    const barStockCritico = document.getElementById('barStockCritico');
+    const labelSaludStock = document.getElementById('labelSaludStock');
+    const healthStatusDot = document.getElementById('healthStatusDot');
+    const orderCounterBadge = document.getElementById('orderCounterBadge');
+    const headerDate = document.getElementById('headerDate');
+    const toggleFontSizeBtn = document.getElementById('toggleFontSizeBtn');
+    const toggleFontSizeLabel = document.getElementById('toggleFontSizeLabel');
+
+    let isListening = false;
+    let currentThreadId = null;
+    let minutosAhorrados = 45;
+    let ventasHoy = 18;
+    let recognition = null;
+    let cantidadesEditadas = false;
+    let alertasActivas = [];
+    let inventarioCompleto = [];
+    let filtroInventarioActual = 'todos';
+    let ventaCantidad = 1;
+
+    // Accesibilidad: alternar tamaño de letra (A+)
+    function aplicarTamanoLetra(grande) {
+      document.documentElement.classList.toggle('texto-grande', grande);
+      toggleFontSizeBtn.setAttribute('aria-pressed', String(grande));
+      toggleFontSizeLabel.textContent = grande ? 'A- Letra normal' : 'A+ Texto grande';
+      try { localStorage.setItem('kerna_texto_grande', grande ? '1' : '0'); } catch (_) {}
+    }
+    try {
+      if (localStorage.getItem('kerna_texto_grande') === '1') aplicarTamanoLetra(true);
+    } catch (_) {}
+    toggleFontSizeBtn.addEventListener('click', () => {
+      aplicarTamanoLetra(!document.documentElement.classList.contains('texto-grande'));
+    });
+
+    headerDate.textContent = new Date().toLocaleDateString('es-CL', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long'
+    });
+
+    function capitalizar(texto) {
+      if (!texto) return '';
+      return texto.charAt(0).toUpperCase() + texto.slice(1);
+    }
+
+    let ultimoTextoEva = 'Hola, soy Eva. Dime qué llegó o qué producto buscas.';
+
+    function escaparHtml(texto) {
+      return String(texto)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderizarRespuestaEva(texto) {
+      const limpio = String(texto || '').replace(/\*\*/g, '').trim();
+      // Divide por saltos de linea o por viñetas inline (" - " / " • ")
+      let lineas = limpio
+        .replace(/\s+[-•]\s+(?=[A-ZÁÉÍÓÚÑ])/g, '\n- ')
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(Boolean);
+
+      const tieneVinetas = lineas.some(l => /^[-*•]\s+/.test(l)) || lineas.length > 1;
+      if (!tieneVinetas) {
+        instantAnswerTitle.innerHTML = `<p class="font-headline-md text-headline-md font-bold text-on-surface leading-snug">${escaparHtml(limpio)}</p>`;
+        return;
+      }
+
+      const intro = [];
+      const items = [];
+      for (const linea of lineas) {
+        if (/^[-*•]\s+/.test(linea)) {
+          items.push(linea.replace(/^[-*•]\s+/, '').trim());
+        } else if (items.length === 0) {
+          intro.push(linea);
+        } else {
+          items.push(linea);
+        }
+      }
+
+      let html = '';
+      if (intro.length) {
+        html += `<p class="font-headline-sm text-headline-sm font-bold text-on-surface leading-snug">${escaparHtml(intro.join(' '))}</p>`;
+      }
+      if (items.length) {
+        html += '<ul class="flex flex-col gap-2.5 mt-1">' + items.map(item => {
+          const idxDosPuntos = item.indexOf(':');
+          let contenido;
+          if (idxDosPuntos > 0 && idxDosPuntos < 65) {
+            const tituloItem = escaparHtml(item.slice(0, idxDosPuntos + 1));
+            const detalleItem = escaparHtml(item.slice(idxDosPuntos + 1).trim());
+            contenido = `<span class="font-bold text-on-surface">${tituloItem}</span> <span class="text-on-surface-variant">${detalleItem}</span>`;
+          } else {
+            contenido = `<span class="text-on-surface">${escaparHtml(item)}</span>`;
+          }
+          return `
+            <li class="flex items-start gap-2.5 bg-surface-container-low/50 rounded-xl px-3.5 py-2.5 border border-outline-variant/60 font-body-md text-body-md leading-relaxed">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#1b5e34] mt-2 shrink-0"></span>
+              <span>${contenido}</span>
+            </li>`;
+        }).join('') + '</ul>';
+      }
+      instantAnswerTitle.innerHTML = html;
+    }
+
+    function actualizarPanelEva(titulo, subtitulo, etiqueta, mostrarConfirmacion) {
+      ultimoTextoEva = String(titulo || '');
+      renderizarRespuestaEva(ultimoTextoEva);
+      instantAnswerSubtitle.textContent = subtitulo;
+      evaStatusBadge.textContent = etiqueta;
+      confirmActionsRow.classList.toggle('hidden', !mostrarConfirmacion);
+    }
+
+    function esDictadoLlegada(texto) {
+      const t = texto.toLowerCase();
+      return /(\d+|un|una|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce|quince|veinte)\s+(cajas?|kilos?|kilogramos?|kg\.?|gramos?|gr\.?|bolsas?|paquetes?|packs?|botellas?|litros?|lts?\.?|unidades?|unid\.?|latas?|tarros?|bidones?|bandejas?|frascos?)/.test(t) ||
+        t.includes('lleg') || t.includes('camión') || t.includes('camion') ||
+        t.includes('dejó') || t.includes('dejo') || t.includes('ingres') ||
+        t.includes('vend') || t.includes('descuent') || t.includes('rest');
+    }
+
+    async function procesarEntradaUsuario() {
+      const texto = voiceQueryInput.value.trim();
+      if (texto.length < 3) {
+        actualizarPanelEva(
+          'Escribe o dicta al menos 3 letras para ayudarte.',
+          'Ejemplo: "¿Me queda arroz?" o "Llegaron 5 cajas de leche".',
+          'Falta texto',
+          false
+        );
+        return;
+      }
+
+      actualizarPanelEva('Eva está revisando el inventario...', 'Un momento por favor.', 'Consultando', false);
+
+      try {
+        if (esDictadoLlegada(texto)) {
+          const r = await fetch('/api/entrada', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ texto })
+          });
+          const datos = await r.json();
+          if (!r.ok) {
+            actualizarPanelEva(datos.mensaje || 'No se pudo procesar el texto.', 'Revisa lo escrito e intenta de nuevo.', 'Bloqueado / Error', false);
+            return;
+          }
+          if (datos.pausado && datos.productos && datos.productos.length > 0) {
+            currentThreadId = datos.thread_id;
+            const esVenta = datos.tipo_movimiento === 'salida';
+            const lista = datos.productos.map(p => `${p.cantidad} ${p.unidad} de ${p.producto}`).join(' y ');
+            confirmDraftBtn.innerHTML = esVenta
+              ? '<span>✓ Sí, descontar del stock</span>'
+              : '<span>✓ Sí, sumar al stock</span>';
+            actualizarPanelEva(
+              esVenta ? `Entendí una venta: ${lista}` : `Entendí: ${lista}`,
+              esVenta
+                ? 'Revisa los productos y confirma si deseas descontarlos del inventario.'
+                : 'Revisa los productos y confirma si deseas sumarlos al inventario.',
+              esVenta ? 'Confirmar venta' : 'Pendiente de confirmar',
+              true
+            );
+          } else {
+            currentThreadId = null;
+            actualizarPanelEva(datos.mensaje || 'Sin productos detectados.', 'No se realizaron cambios en el stock.', 'Aviso', false);
+          }
+        } else {
+          const r = await fetch('/api/consultar', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ pregunta: texto })
+          });
+          const datos = await r.json();
+          if (!r.ok) {
+            actualizarPanelEva(datos.mensaje || 'No se pudo realizar la consulta.', 'Revisa la pregunta e intenta nuevamente.', 'Error', false);
+            return;
+          }
+          currentThreadId = null;
+          const nFuentes = Array.isArray(datos.fuentes) ? datos.fuentes.length : 0;
+          actualizarPanelEva(
+            datos.respuesta,
+            nFuentes > 0 ? 'Consulta respondida con tus registros actualizados.' : 'Sin registros suficientes para esa consulta.',
+            nFuentes > 0 ? 'Respondido' : 'Sin información',
+            false
+          );
+        }
+      } catch (err) {
+        actualizarPanelEva('No se pudo conectar con el servicio.', 'Verifica que ambos contenedores Docker estén activos.', 'Sin conexión', false);
+      }
+    }
+
+    function enviarRapido(texto) {
+      voiceQueryInput.value = texto;
+      procesarEntradaUsuario();
+    }
+
+    async function verTodoInventario() {
+      voiceQueryInput.value = 'Ver productos con alerta de stock';
+      actualizarPanelEva('Revisando estado general del almacén...', 'Consultando alertas activas.', 'Consultando', false);
+      await sincronizarAlertas(true);
+    }
+
+    async function resolverBorrador(aprobar) {
+      if (!currentThreadId) return;
+      try {
+        const r = await fetch('/api/confirmar', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ thread_id: currentThreadId, aprobado: aprobar })
+        });
+        const datos = await r.json();
+        if (!r.ok) {
+          currentThreadId = null;
+          actualizarPanelEva(datos.mensaje || 'No se pudo completar la operación.', 'Revisa el stock disponible e intenta nuevamente.', 'Aviso', false);
+          return;
+        }
+        if (aprobar) {
+          minutosAhorrados += 5;
+          metricTimeSaved.textContent = `${minutosAhorrados} min`;
+          const pctTiempo = Math.min(100, Math.round((minutosAhorrados / 60) * 100));
+          barTimeSaved.style.width = `${pctTiempo}%`;
+          labelTimeSaved.textContent = `Meta semanal: 60 min (${pctTiempo} %)`;
+          if (datos.tipo_movimiento === 'salida' && Array.isArray(datos.productos)) {
+            const totalVendido = datos.productos.reduce((acc, p) => acc + Number(p.cantidad || 0), 0);
+            ventasHoy += totalVendido;
+            metricSalesToday.textContent = `${ventasHoy} unid.`;
+          }
+        }
+        actualizarPanelEva(
+          datos.mensaje,
+          aprobar ? 'Tu inventario ya quedó actualizado.' : 'No se hicieron cambios en tu inventario.',
+          aprobar ? 'Confirmado ✓' : 'Cancelado',
+          false
+        );
+        currentThreadId = null;
+        await sincronizarAlertas(false);
+        await cargarInventarioCompleto();
+      } catch (err) {
+        actualizarPanelEva('Error al confirmar el ingreso.', 'Verifica la conexión con la API.', 'Error', false);
+      }
+    }
+
+    function obtenerImagenProducto(nombre) {
+      const n = (nombre || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+      if (n.includes('pan')) return '/imagenes/pan_de_molde.jpg';
+      if (n.includes('huevo')) return '/imagenes/huevos.jpg';
+      if (n.includes('leche')) return '/imagenes/leche.jpg';
+      if (n.includes('aceite')) return '/imagenes/aceite_vegetal.jpg';
+      if (n.includes('arroz')) return '/imagenes/arroz.jpg';
+      if (n.includes('harina')) return '/imagenes/harina.jpg';
+      if (n.includes('fideo') || n.includes('tallar') || n.includes('pasta')) return '/imagenes/fideos.jpg';
+      if (n.includes('azucar')) return '/imagenes/azucar.jpg';
+      if (n.includes('cafe')) return '/imagenes/cafe.jpg';
+      if (n === 'te' || n.startsWith('te ')) return '/imagenes/te.jpg';
+      if (n === 'sal' || n.startsWith('sal ')) return '/imagenes/sal.jpg';
+      return null;
+    }
+
+    function obtenerIconoRespaldo(nombre) {
+      const n = (nombre || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      if (n.includes('cafe')) return 'coffee';
+      if (n === 'te' || n.startsWith('te ')) return 'emoji_food_beverage';
+      if (n === 'sal' || n.startsWith('sal ')) return 'kitchen';
+      return 'inventory_2';
+    }
+
+    function renderizarVisualProducto(nombre) {
+      const imgUrl = obtenerImagenProducto(nombre);
+      const icono = obtenerIconoRespaldo(nombre);
+      if (imgUrl) {
+        return `<img alt="${capitalizar(nombre)}" src="${imgUrl}" class="w-full h-full object-contain p-1.5" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                <span class="material-symbols-outlined text-4xl text-primary hidden">${icono}</span>`;
+      }
+      return `<span class="material-symbols-outlined text-4xl text-primary">${icono}</span>`;
+    }
+
+    function renderizarTarjetasAlertas() {
+      if (!alertasActivas.length) {
+        productsCarousel.innerHTML = `
+          <div class="w-full bg-surface-container-low rounded-xl border border-outline-variant p-6 flex items-center justify-center text-center">
+            <p class="font-headline-sm text-headline-sm text-primary">¡Todo tu inventario está sobre el stock mínimo!</p>
+          </div>`;
+        return;
+      }
+
+      productsCarousel.innerHTML = alertasActivas.map((item, idx) => {
+        const pctNivel = Math.max(8, Math.min(100, Math.round((item.stock_actual / Math.max(1, item.stock_minimo)) * 100)));
+        return `
+        <article class="bg-surface-container-lowest rounded-xl border border-outline-variant p-5 flex flex-col items-center text-center gap-3.5 card-lift w-full h-full justify-between shrink-0 sm:w-[calc(50%-0.5rem)] xl:w-[calc(33.333%-0.7rem)]">
+          <div class="w-full flex items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">${item.estado}</span>
+            <span class="font-label-md text-label-md font-bold text-on-error-container">Quedan ${item.stock_actual} ${item.unidad}</span>
+          </div>
+          <div class="w-28 h-28 rounded-xl bg-white border border-outline-variant overflow-hidden flex items-center justify-center shrink-0">
+            ${renderizarVisualProducto(item.producto)}
+          </div>
+          <div class="flex flex-col items-center gap-1.5 w-full">
+            <h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">${capitalizar(item.producto)}</h3>
+            <!-- Barra visual tipo bateria / nivel de stock -->
+            <div class="w-full px-1">
+              <div class="w-full h-3 rounded-full bg-error-container/70 overflow-hidden border border-error/20">
+                <div class="h-full rounded-full bg-[#ba1a1a]" style="width: ${pctNivel}%;"></div>
+              </div>
+              <p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Nivel: ${item.stock_actual} de ${item.stock_minimo} mínimo</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-center gap-3">
+            <button aria-label="Disminuir cantidad" onclick="cambiarCantidad(${idx}, -1)" class="w-10 h-10 rounded-lg bg-surface-container-low hover:bg-surface-container border border-outline-variant text-primary font-bold flex items-center justify-center transition-colors active:scale-95 cursor-pointer" type="button">
+              <span class="material-symbols-outlined text-xl">remove</span>
+            </button>
+            <span id="qty-${idx}" class="font-headline-md text-headline-md font-bold text-on-surface tabular-nums min-w-[2.5rem]">${item.cantidad_sugerida}</span>
+            <button aria-label="Aumentar cantidad" onclick="cambiarCantidad(${idx}, 1)" class="w-10 h-10 rounded-lg bg-surface-container-low hover:bg-surface-container border border-outline-variant text-primary font-bold flex items-center justify-center transition-colors active:scale-95 cursor-pointer" type="button">
+              <span class="material-symbols-outlined text-xl">add</span>
+            </button>
+          </div>
+          <span id="pill-${idx}" class="inline-flex items-center px-4 py-2 rounded-full bg-primary-container text-on-primary font-label-md text-label-md">Pedir ${item.cantidad_sugerida} ${item.unidad}</span>
+        </article>
+      `;
+      }).join('');
+    }
+
+    function cambiarCantidad(idx, delta) {
+      const item = alertasActivas[idx];
+      if (!item) return;
+      cantidadesEditadas = true;
+      item.cantidad_sugerida = Math.max(1, item.cantidad_sugerida + delta);
+      document.getElementById(`qty-${idx}`).textContent = String(item.cantidad_sugerida);
+      document.getElementById(`pill-${idx}`).textContent = `Pedir ${item.cantidad_sugerida} ${item.unidad}`;
+      actualizarResumenModal();
+    }
+
+    function construirMensajePersonalizado() {
+      if (!alertasActivas.length) {
+        return 'No hay productos en estado crítico por el momento.';
+      }
+      const partes = alertasActivas.map(p => `${p.cantidad_sugerida} ${p.unidad} de ${capitalizar(p.producto)}`);
+      const detalle = partes.length === 1 ? partes[0] : `${partes.slice(0, -1).join(', ')} y ${partes[partes.length - 1]}`;
+      return `Estimado equipo de Distribuidora Central, Almacén La Esquina solicita el siguiente pedido de reposición: ${detalle}. Saludos cordiales.`;
+    }
+
+    function actualizarResumenModal() {
+      const total = alertasActivas.length;
+      document.getElementById('modalCriticalBadge').textContent = `${total} producto(s) crítico(s)`;
+      if (orderCounterBadge) orderCounterBadge.textContent = String(total);
+      metricCriticalCount.textContent = String(total);
+
+      const contenedor = document.getElementById('modalOrderItems');
+      contenedor.innerHTML = alertasActivas.map(p => `
+        <div class="bg-white rounded-xl border border-outline-variant p-4 flex items-center justify-between gap-3">
+          <div>
+            <p class="font-label-lg text-label-lg font-bold text-on-surface">${capitalizar(p.producto)}</p>
+            <p class="font-body-md text-body-md text-on-surface-variant">Stock actual: ${p.stock_actual} ${p.unidad}</p>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-[#1b5e34] text-white font-label-md text-label-md shrink-0">${p.cantidad_sugerida} ${p.unidad}</span>
+        </div>
+      `).join('');
+
+      whatsappMessagePreview.value = construirMensajePersonalizado();
+    }
+
+    async function sincronizarAlertas(mostrarEnPanel) {
+      try {
+        const r = await fetch('/api/alertas');
+        if (!r.ok) return;
+        const datos = await r.json();
+        alertasActivas = Array.isArray(datos.alertas) ? datos.alertas : [];
+        cantidadesEditadas = false;
+        renderizarTarjetasAlertas();
+        actualizarResumenModal();
+        if (mostrarEnPanel) {
+          if (alertasActivas.length > 0) {
+            const resumen = alertasActivas.map(a => `${capitalizar(a.producto)} (${a.stock_actual} ${a.unidad})`).join(', ');
+            actualizarPanelEva(
+              `Tienes ${datos.total} producto(s) crítico(s) por reponer`,
+              `Críticos ahora: ${resumen}.`,
+              'Alertas activas',
+              false
+            );
+          } else {
+            actualizarPanelEva('No hay alertas críticas hoy.', 'Todo tu stock está sobre el mínimo.', 'Al día', false);
+          }
+        }
+      } catch (_) {
+        if (mostrarEnPanel) {
+          actualizarPanelEva('No se pudo cargar el inventario.', 'Revisa la conexión con la API.', 'Sin conexión', false);
+        }
+      }
+    }
+
+    sendQueryBtn.addEventListener('click', procesarEntradaUsuario);
+    voiceQueryInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') procesarEntradaUsuario();
+    });
+    confirmDraftBtn.addEventListener('click', () => resolverBorrador(true));
+    cancelDraftBtn.addEventListener('click', () => resolverBorrador(false));
+
+    // Lectura en voz alta con seleccion automatica de la voz en español mas natural disponible
+    let vocesDisponibles = [];
+    if ('speechSynthesis' in window) {
+      const cargarVoces = () => {
+        vocesDisponibles = window.speechSynthesis.getVoices() || [];
+      };
+      cargarVoces();
+      window.speechSynthesis.onvoiceschanged = cargarVoces;
+    }
+
+    function seleccionarVozNatural() {
+      const es = vocesDisponibles.filter(v => (v.lang || '').toLowerCase().startsWith('es'));
+      if (!es.length) return null;
+
+      // Excluir voces masculinas para mantener la identidad femenina de Eva
+      const esMasculina = v =>
+        /\b(alvaro|álvaro|pablo|jorge|tomas|tomás|lorenzo|raul|raúl|gonzalo|alonso|emilio|sebastian|sebastián|gerardo|hector|héctor|diego|carlos|mateo|antonio|juan|ramon|ramón|ernesto|dario|darío|federico|male|hombre)\b/i.test(v.name);
+      const femeninas = es.filter(v => !esMasculina(v));
+      const candidatas = femeninas.length ? femeninas : es;
+
+      const esLatam = v => /^es-(cl|mx|ar|co|pe|uy|ec|ve|bo|py|cr|pa|gt|do|us|419)/i.test(v.lang || '');
+      const esNatural = v => /natural|neural|online/i.test(v.name);
+
+      const prioridades = [
+        v => esLatam(v) && esNatural(v) && /catalina/i.test(v.name),
+        v => esLatam(v) && esNatural(v) && /dalia|elena|salome|salomé|camila|paloma|valentina|andrea|paola|sofia|sofía/i.test(v.name),
+        v => esLatam(v) && esNatural(v),
+        v => /google español de estados unidos/i.test(v.name),
+        v => esLatam(v) && /sabina|paulina|catalina|dalia|elena|camila|paloma/i.test(v.name),
+        v => esLatam(v),
+        v => esNatural(v) && /elvira|irene|triana|vera|abril|estrella|laia/i.test(v.name),
+        v => /helena|laura|monica|mónica|elvira/i.test(v.name),
+      ];
+      for (const regla of prioridades) {
+        const encontrada = candidatas.find(regla);
+        if (encontrada) return encontrada;
+      }
+      return candidatas[0];
+    }
+
+    function limpiarTextoParaVoz(texto) {
+      return String(texto || '')
+        .replace(/\*\*/g, '')
+        .replace(/^[-*•]\s*/gm, '')
+        .replace(/\s*[-•]\s+/g, '. ')
+        .replace(/\n+/g, '. ')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+    }
+
+    let audioEva = null;
+    let audioEvaUrl = null;
+
+    function detenerVozCompleta() {
+      if (audioEva) {
+        audioEva.pause();
+        audioEva.currentTime = 0;
+        audioEva = null;
+      }
+      if (audioEvaUrl) {
+        URL.revokeObjectURL(audioEvaUrl);
+        audioEvaUrl = null;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      resetControlesVoz();
+    }
+
+    function resetControlesVoz() {
+      speakAnswerBtn.innerHTML = '<span>🔊 Escuchar respuesta</span>';
+      pauseAnswerBtn.innerHTML = '<span>⏸ Pausar</span>';
+      pauseAnswerBtn.classList.add('hidden');
+    }
+
+    function hablarConNavegador(textoHablado) {
+      if (!('speechSynthesis' in window)) {
+        resetControlesVoz();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const voz = new SpeechSynthesisUtterance(textoHablado);
+      const preferida = seleccionarVozNatural();
+      if (preferida) {
+        voz.voice = preferida;
+        voz.lang = preferida.lang;
+      } else {
+        voz.lang = 'es-CL';
+      }
+      voz.rate = 0.96;
+      voz.pitch = 1.04;
+      voz.onstart = () => {
+        speakAnswerBtn.innerHTML = '<span>⏹ Detener</span>';
+        pauseAnswerBtn.innerHTML = '<span>⏸ Pausar</span>';
+        pauseAnswerBtn.classList.remove('hidden');
+      };
+      voz.onend = resetControlesVoz;
+      voz.onerror = resetControlesVoz;
+      window.speechSynthesis.speak(voz);
+    }
+
+    speakAnswerBtn.addEventListener('click', async () => {
+      const hablando = (audioEva && !audioEva.ended) || ('speechSynthesis' in window && (window.speechSynthesis.speaking || window.speechSynthesis.paused));
+      if (hablando) {
+        detenerVozCompleta();
+        return;
+      }
+
+      const textoHablado = limpiarTextoParaVoz(ultimoTextoEva);
+      if (!textoHablado) return;
+
+      speakAnswerBtn.innerHTML = '<span>⏳ Cargando voz...</span>';
+      try {
+        const r = await fetch('/api/voz', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ texto: textoHablado })
+        });
+        if (!r.ok) throw new Error('fallback');
+        const blob = await r.blob();
+        audioEvaUrl = URL.createObjectURL(blob);
+        audioEva = new Audio(audioEvaUrl);
+        audioEva.onplay = () => {
+          speakAnswerBtn.innerHTML = '<span>⏹ Detener</span>';
+          pauseAnswerBtn.innerHTML = '<span>⏸ Pausar</span>';
+          pauseAnswerBtn.classList.remove('hidden');
+        };
+        audioEva.onended = detenerVozCompleta;
+        audioEva.onerror = () => {
+          detenerVozCompleta();
+          hablarConNavegador(textoHablado);
+        };
+        await audioEva.play();
+      } catch (_) {
+        hablarConNavegador(textoHablado);
+      }
+    });
+
+    pauseAnswerBtn.addEventListener('click', () => {
+      if (audioEva) {
+        if (audioEva.paused) {
+          audioEva.play();
+          pauseAnswerBtn.innerHTML = '<span>⏸ Pausar</span>';
+        } else {
+          audioEva.pause();
+          pauseAnswerBtn.innerHTML = '<span>▶ Reanudar</span>';
+        }
+        return;
+      }
+      if (!('speechSynthesis' in window)) return;
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+        pauseAnswerBtn.innerHTML = '<span>⏸ Pausar</span>';
+      } else if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.pause();
+        pauseAnswerBtn.innerHTML = '<span>▶ Reanudar</span>';
+      }
+    });
+
+    // Microfono con Web Speech API
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    micButton.addEventListener('click', () => {
+      if (SpeechRec) {
+        if (!isListening) {
+          recognition = new SpeechRec();
+          recognition.lang = 'es-CL';
+          recognition.interimResults = false;
+          recognition.onstart = () => {
+            isListening = true;
+            micButton.classList.add('eva-halo-active');
+            micStatusText.textContent = 'Eva te está escuchando... habla claro y pausado.';
+          };
+          recognition.onresult = (event) => {
+            voiceQueryInput.value = event.results[0][0].transcript;
+            procesarEntradaUsuario();
+          };
+          recognition.onend = () => {
+            isListening = false;
+            micButton.classList.remove('eva-halo-active');
+            micStatusText.textContent = 'Presiona el botón verde para hablar con Eva o escribe y pulsa Enviar';
+          };
+          recognition.onerror = () => {
+            isListening = false;
+            micButton.classList.remove('eva-halo-active');
+            micStatusText.textContent = 'No se detectó voz. Puedes escribir tu consulta y pulsar Enviar.';
+          };
+          recognition.start();
+        } else if (recognition) {
+          recognition.stop();
+        }
+      } else {
+        isListening = !isListening;
+        micButton.classList.toggle('eva-halo-active', isListening);
+        micStatusText.textContent = isListening
+          ? 'Modo dictado simulado activo. Escribe tu frase y pulsa Enviar.'
+          : 'Presiona el botón verde para hablar con Eva o escribe y pulsa Enviar';
+      }
+    });
+
+    // Carrusel horizontal
+    document.getElementById('carouselPrevBtn').addEventListener('click', () => {
+      productsCarousel.scrollBy({ left: -320, behavior: 'smooth' });
+    });
+    document.getElementById('carouselNextBtn').addEventListener('click', () => {
+      productsCarousel.scrollBy({ left: 320, behavior: 'smooth' });
+    });
+
+    // Modal Confirmar pedido por WhatsApp
+    const whatsappModal = document.getElementById('whatsappModal');
+    const openWhatsappModalBtn = document.getElementById('openWhatsappModalBtn');
+    const closeWhatsappModalIconBtn = document.getElementById('closeWhatsappModalIconBtn');
+    const cancelWhatsappModalBtn = document.getElementById('cancelWhatsappModalBtn');
+    const confirmWhatsappBtn = document.getElementById('confirmWhatsappBtn');
+    const copyWhatsappMsgBtn = document.getElementById('copyWhatsappMsgBtn');
+    const copyWhatsappMsgText = document.getElementById('copyWhatsappMsgText');
+    const editWhatsappMsgBtn = document.getElementById('editWhatsappMsgBtn');
+    const editWhatsappMsgText = document.getElementById('editWhatsappMsgText');
+    const whatsappMessagePreview = document.getElementById('whatsappMessagePreview');
+
+    async function openWhatsappModal() {
+      actualizarResumenModal();
+      if (!cantidadesEditadas) {
+        try {
+          const r = await fetch('/api/orden', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              nombre_almacen: 'Almacén La Esquina',
+              proveedor: 'Distribuidora Central'
+            })
+          });
+          if (r.ok) {
+            const datos = await r.json();
+            if (datos.mensaje) whatsappMessagePreview.value = datos.mensaje;
+          }
+        } catch (_) {}
+      }
+      whatsappModal.classList.remove('hidden');
+      whatsappModal.classList.add('flex');
+    }
+
+    function closeWhatsappModal() {
+      whatsappModal.classList.add('hidden');
+      whatsappModal.classList.remove('flex');
+    }
+
+    openWhatsappModalBtn.addEventListener('click', openWhatsappModal);
+    closeWhatsappModalIconBtn.addEventListener('click', closeWhatsappModal);
+    cancelWhatsappModalBtn.addEventListener('click', closeWhatsappModal);
+    whatsappModal.addEventListener('click', (event) => {
+      if (event.target === whatsappModal) closeWhatsappModal();
+    });
+
+    copyWhatsappMsgBtn.addEventListener('click', () => {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(whatsappMessagePreview.value);
+      }
+      copyWhatsappMsgText.textContent = '¡Mensaje copiado!';
+      setTimeout(() => {
+        copyWhatsappMsgText.textContent = 'Copiar mensaje';
+      }, 2000);
+    });
+
+    editWhatsappMsgBtn.addEventListener('click', () => {
+      const isReadOnly = whatsappMessagePreview.hasAttribute('readonly');
+      if (isReadOnly) {
+        whatsappMessagePreview.removeAttribute('readonly');
+        whatsappMessagePreview.classList.remove('bg-surface-container-low/30');
+        whatsappMessagePreview.classList.add('bg-white', 'border-[#1b5e34]');
+        whatsappMessagePreview.focus();
+        editWhatsappMsgText.textContent = 'Guardar mensaje';
+      } else {
+        whatsappMessagePreview.setAttribute('readonly', 'true');
+        whatsappMessagePreview.classList.add('bg-surface-container-low/30');
+        whatsappMessagePreview.classList.remove('bg-white', 'border-[#1b5e34]');
+        editWhatsappMsgText.textContent = 'Editar mensaje';
+      }
+    });
+
+    confirmWhatsappBtn.addEventListener('click', () => {
+      const encodedMsg = encodeURIComponent(whatsappMessagePreview.value);
+      window.open(`https://wa.me/56900000000?text=${encodedMsg}`, '_blank');
+      closeWhatsappModal();
+    });
+
+    // --- Modal: Ver todo el inventario ---
+    const inventarioModal = document.getElementById('inventarioModal');
+    const openInventarioModalBtn = document.getElementById('openInventarioModalBtn');
+    const closeInventarioModalBtn = document.getElementById('closeInventarioModalBtn');
+    const inventarioCompletoGrid = document.getElementById('inventarioCompletoGrid');
+    const inventarioModalSubtitulo = document.getElementById('inventarioModalSubtitulo');
+
+    function actualizarSaludVisual() {
+      if (!inventarioCompleto.length) return;
+      const total = inventarioCompleto.length;
+      const nCrit = inventarioCompleto.filter(p => p.estado === 'CRITICO').length;
+      const nOk = total - nCrit;
+      const pctOk = Math.round((nOk / total) * 100);
+      const pctCrit = 100 - pctOk;
+
+      barStockOk.style.width = `${pctOk}%`;
+      barStockCritico.style.width = `${pctCrit}%`;
+      labelSaludStock.textContent = `${nOk} al día (verde) · ${nCrit} por reponer (rojo)`;
+      healthStatusDot.className = nCrit === 0
+        ? 'w-3.5 h-3.5 rounded-full bg-[#1b5e34]'
+        : nCrit <= 2
+          ? 'w-3.5 h-3.5 rounded-full bg-amber-500'
+          : 'w-3.5 h-3.5 rounded-full bg-[#ba1a1a]';
+    }
+
+    async function cargarInventarioCompleto() {
+      const r = await fetch('/api/productos');
+      if (!r.ok) return [];
+      const datos = await r.json();
+      inventarioCompleto = Array.isArray(datos.productos) ? datos.productos : [];
+      actualizarSaludVisual();
+      return inventarioCompleto;
+    }
+
+    function renderizarInventarioModal() {
+      const criticos = inventarioCompleto.filter(p => p.estado === 'CRITICO');
+      const ok = inventarioCompleto.filter(p => p.estado !== 'CRITICO');
+
+      document.getElementById('filtroTodosBtn').textContent = `Todos (${inventarioCompleto.length})`;
+      document.getElementById('filtroCriticosBtn').textContent = `Críticos (${criticos.length})`;
+      document.getElementById('filtroOkBtn').textContent = `Con buen stock (${ok.length})`;
+      inventarioModalSubtitulo.textContent = `${inventarioCompleto.length} productos en total · ${criticos.length} críticos y ${ok.length} con stock al día`;
+
+      const botones = {
+        todos: document.getElementById('filtroTodosBtn'),
+        criticos: document.getElementById('filtroCriticosBtn'),
+        ok: document.getElementById('filtroOkBtn'),
+      };
+      Object.entries(botones).forEach(([clave, btn]) => {
+        const activo = clave === filtroInventarioActual;
+        btn.className = activo
+          ? 'px-4 py-2 rounded-full font-label-md text-label-md cursor-pointer bg-[#1b5e34] text-white'
+          : 'px-4 py-2 rounded-full font-label-md text-label-md cursor-pointer bg-white border border-outline-variant text-on-surface';
+      });
+
+      const lista = filtroInventarioActual === 'criticos'
+        ? criticos
+        : filtroInventarioActual === 'ok'
+          ? ok
+          : inventarioCompleto;
+
+      inventarioCompletoGrid.innerHTML = lista.map(item => {
+        const esCritico = item.estado === 'CRITICO';
+        const badge = esCritico
+          ? '<span class="px-3 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">CRÍTICO</span>'
+          : '<span class="px-3 py-1 rounded-full bg-surface-container-low border border-[#1b5e34]/30 text-[#1b5e34] font-label-sm text-label-sm font-bold">STOCK OK</span>';
+        const stockColor = esCritico ? 'text-on-error-container' : 'text-[#1b5e34]';
+        return `
+          <div class="bg-white rounded-xl border border-outline-variant p-4 flex items-center gap-4">
+            <div class="w-20 h-20 rounded-xl bg-white border border-outline-variant overflow-hidden flex items-center justify-center shrink-0">
+              ${renderizarVisualProducto(item.nombre)}
+            </div>
+            <div class="flex flex-col gap-1 flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-headline-sm text-headline-sm font-bold text-on-surface truncate">${capitalizar(item.nombre)}</h4>
+                ${badge}
+              </div>
+              <p class="font-label-md text-label-md font-bold ${stockColor}">Quedan ${item.stock_actual} ${item.unidad}</p>
+              <p class="font-label-sm text-label-sm text-on-surface-variant">Mínimo recomendado: ${item.stock_minimo} ${item.unidad}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filtrarInventarioModal(filtro) {
+      filtroInventarioActual = filtro;
+      renderizarInventarioModal();
+    }
+
+    async function abrirInventarioModal() {
+      await cargarInventarioCompleto();
+      filtroInventarioActual = 'todos';
+      renderizarInventarioModal();
+      inventarioModal.classList.remove('hidden');
+      inventarioModal.classList.add('flex');
+    }
+
+    function cerrarInventarioModal() {
+      inventarioModal.classList.add('hidden');
+      inventarioModal.classList.remove('flex');
+    }
+
+    openInventarioModalBtn.addEventListener('click', abrirInventarioModal);
+    closeInventarioModalBtn.addEventListener('click', cerrarInventarioModal);
+    inventarioModal.addEventListener('click', (e) => {
+      if (e.target === inventarioModal) cerrarInventarioModal();
+    });
+
+    // --- Modal: Registrar venta rápida (POST /ventas/webhook) ---
+    const ventaModal = document.getElementById('ventaModal');
+    const openVentaModalBtn = document.getElementById('openVentaModalBtn');
+    const closeVentaModalBtn = document.getElementById('closeVentaModalBtn');
+    const cancelVentaModalBtn = document.getElementById('cancelVentaModalBtn');
+    const confirmarVentaBtn = document.getElementById('confirmarVentaBtn');
+    const ventaProductoSelect = document.getElementById('ventaProductoSelect');
+    const ventaMenosBtn = document.getElementById('ventaMenosBtn');
+    const ventaMasBtn = document.getElementById('ventaMasBtn');
+    const ventaCantidadValor = document.getElementById('ventaCantidadValor');
+    const ventaFeedback = document.getElementById('ventaFeedback');
+
+    async function abrirVentaModal() {
+      await cargarInventarioCompleto();
+      ventaProductoSelect.innerHTML = inventarioCompleto.map(p =>
+        `<option value="${p.nombre}">${capitalizar(p.nombre)} (quedan ${p.stock_actual} ${p.unidad})</option>`
+      ).join('');
+      ventaCantidad = 1;
+      ventaCantidadValor.textContent = '1';
+      ventaFeedback.classList.add('hidden');
+      ventaModal.classList.remove('hidden');
+      ventaModal.classList.add('flex');
+    }
+
+    function cerrarVentaModal() {
+      ventaModal.classList.add('hidden');
+      ventaModal.classList.remove('flex');
+    }
+
+    openVentaModalBtn.addEventListener('click', abrirVentaModal);
+    closeVentaModalBtn.addEventListener('click', cerrarVentaModal);
+    cancelVentaModalBtn.addEventListener('click', cerrarVentaModal);
+    ventaModal.addEventListener('click', (e) => {
+      if (e.target === ventaModal) cerrarVentaModal();
+    });
+
+    ventaMenosBtn.addEventListener('click', () => {
+      ventaCantidad = Math.max(1, ventaCantidad - 1);
+      ventaCantidadValor.textContent = String(ventaCantidad);
+    });
+    ventaMasBtn.addEventListener('click', () => {
+      ventaCantidad += 1;
+      ventaCantidadValor.textContent = String(ventaCantidad);
+    });
+
+    confirmarVentaBtn.addEventListener('click', async () => {
+      const producto = ventaProductoSelect.value;
+      ventaFeedback.classList.add('hidden');
+      try {
+        const r = await fetch('/api/venta', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ producto, cantidad: ventaCantidad })
+        });
+        const datos = await r.json();
+        if (!r.ok) {
+          ventaFeedback.textContent = datos.mensaje || 'No se pudo registrar la venta.';
+          ventaFeedback.classList.remove('hidden');
+          return;
+        }
+        ventasHoy += ventaCantidad;
+        metricSalesToday.textContent = `${ventasHoy} unid.`;
+        cerrarVentaModal();
+        actualizarPanelEva(
+          `Venta registrada: ${datos.cantidad_vendida} ${datos.unidad} de ${datos.producto}`,
+          `Stock actualizado de ${datos.stock_anterior} a ${datos.stock_actual} ${datos.unidad}.`,
+          'Venta registrada',
+          false
+        );
+        await sincronizarAlertas(false);
+        await cargarInventarioCompleto();
+      } catch (_) {
+        ventaFeedback.textContent = 'No se pudo conectar con la API.';
+        ventaFeedback.classList.remove('hidden');
+      }
+    });
+
+    sincronizarAlertas(false);
+    cargarInventarioCompleto();
+  </script>
+</body>
+</html>

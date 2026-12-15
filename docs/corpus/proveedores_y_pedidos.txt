@@ -1,0 +1,17 @@
+Proveedores y calendario de pedidos de Almacen La Esquina (datos simulados)
+
+Distribuidor Mayorista Los Alamos (abarrotes: aceite vegetal, arroz, harina, fideos, azucar):
+- Dias de reparto: martes y viernes en la manana (09:00 a 12:30).
+- Pedido minimo sugerido: enviar la lista por mensaje el dia anterior antes de las 18:00.
+- Contacto simulado: ventas-demo@losalamos.example
+
+Distribuidora Lacteos del Valle (leche entera y huevos):
+- Dias de reparto: lunes, miercoles y sabado en la mañana.
+- Los pedidos de leche deben enviarse en multiplos de cajas y los huevos en bandejas.
+
+Panificadora del Barrio (pan de molde):
+- Reparto diario de lunes a sabado a las 08:00.
+- Se recomienda mantener al menos 10 unidades en stock minimo para evitar quiebres en hora punta.
+
+Formato estandar de orden de compra:
+- Todo borrador de pedido debe incluir saludo cordial, nombre del local ("Almacen La Esquina"), lista clara con cantidad, unidad y producto, y despedida breve lista para enviar por mensajeria.

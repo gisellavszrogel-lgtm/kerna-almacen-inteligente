@@ -1,0 +1,29 @@
+# Entorno virtual
+venv/
+.venv/
+env/
+
+# Secretos y entorno local
+.env
+credenciales.json
+
+# Cache Python y pytest
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Sistema operativo y editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Vector store local: se regenera con `python -m src.rag_indexer`
+chroma_db/
+
+# Logs, trazas y base SQLite local
+*.log
+logs/
+registro_auditoria.jsonl
+data/*.db

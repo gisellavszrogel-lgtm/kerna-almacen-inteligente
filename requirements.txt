@@ -1,0 +1,19 @@
+# Core & configuración
+python-dotenv>=1.0.0
+pydantic>=2.7.0
+
+# IA, orquestación y gobernanza (Hitos 1 y 3)
+langchain-core>=1.0.0
+langchain-text-splitters>=1.0.0
+langchain-google-genai>=2.0.0
+langgraph>=1.0.0
+langchain-chroma>=1.0.0
+chromadb>=1.0.0
+
+# API REST (Hito 4)
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+httpx>=0.27.0
+
+# Pruebas automatizadas
+pytest>=8.0.0

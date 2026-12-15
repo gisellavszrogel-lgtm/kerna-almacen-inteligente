@@ -1,0 +1,14 @@
+Politicas operativas de Almacen La Esquina (datos simulados)
+
+Recepcion de mercaderia por voz:
+- Cuando llega un proveedor, el comerciante puede dictar los productos recibidos en lenguaje natural.
+- Antes de sumar las cantidades al inventario real, el sistema siempre muestra en pantalla lo que entendio y pide confirmacion explicita del usuario para evitar errores de dictado.
+- Si el comerciante rechaza la propuesta, el stock no sufre cambios.
+
+Descuento de ventas y control de stock critico:
+- Las ventas se descuentan automaticamente desde la caja (webhook POS) manteniendo cantidades exactas en la base de datos.
+- Un producto entra en alerta CRITICO cuando su stock actual cae por debajo del stock minimo de seguridad o cuando le quedan menos de 2 dias de cobertura segun su promedio de consumo de los ultimos 7 dias.
+- La cantidad sugerida de reposicion busca cubrir al menos una semana completa de ventas o el doble del stock minimo de seguridad.
+
+Privacidad y registro operativo:
+- El sistema registra latencia, consumo de tokens y costo estimado por consulta sin almacenar datos personales ni el texto completo de las frases dictadas.

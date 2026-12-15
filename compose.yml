@@ -1,0 +1,32 @@
+name: inventario-inclusivo
+
+services:
+  api:
+    build: .
+    image: inventario-inclusivo/api:0.1
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      MODELO_CHAT: ${MODELO_CHAT:-gemini-3.1-flash-lite}
+      MODELO_EMBEDDINGS: ${MODELO_EMBEDDINGS:-models/gemini-embedding-001}
+      ENTORNO: ${ENTORNO:-desarrollo}
+    ports:
+      - "8000:8000"
+    volumes:
+      - chroma_data:/app/chroma_db
+      - sqlite_data:/app/data
+      - ./logs:/app/logs
+
+  interfaz:
+    build: ./interfaz
+    image: inventario-inclusivo/interfaz:0.1
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "8080:8000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  chroma_data:
+  sqlite_data:
